@@ -30,10 +30,12 @@
       </div>
 
       <div class="flex items-center gap-2.5">
-        <span id="engineBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#f5f6f8] text-[#313438] border border-[#e2e5e9]">
-          <span class="w-2 h-2 rounded-full bg-[#0d8a5e]"></span>
-          Checking engine...
-        </span>
+        <button id="geminiKeyBtn" type="button"
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#f5f6f8] hover:bg-[#e2e5e9] text-[#313438] border border-[#e2e5e9] transition"
+                title="Optional: Add a Gemini API key for live audio transcription and screenshot reading">
+          <span id="engineDot" class="w-2 h-2 rounded-full bg-[#0d8a5e]"></span>
+          <span id="engineBadge">Checking engine...</span>
+        </button>
         <a href="tel:1930"
            class="tap-target inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#d92d20] hover:bg-[#b42318] text-white font-semibold text-sm shadow-sm transition">
           <span>Emergency: Call 1930</span>

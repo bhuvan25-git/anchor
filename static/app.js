@@ -1,5 +1,6 @@
 (() => {
   const els = {
+    geminiKeyBtn: document.getElementById("geminiKeyBtn"),
     engineBadge: document.getElementById("engineBadge"),
     tabCallBtn: document.getElementById("tabCallBtn"),
     tabCheckBtn: document.getElementById("tabCheckBtn"),
@@ -102,6 +103,11 @@
     els.loadingBox.classList.toggle("hidden", !loading);
   }
 
+  function getGeminiHeaders() {
+    const key = sessionStorage.getItem("anchor_gemini_key") || "";
+    return key ? { "X-Gemini-Api-Key": key } : {};
+  }
+
   async function analyzeText(text, { silentLoading = false } = {}) {
     const clean = (text || "").trim();
     if (!clean) {
@@ -114,7 +120,7 @@
     try {
       const resp = await fetch("/api/analyze/text", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...getGeminiHeaders() },
         body: JSON.stringify({ text: clean }),
       });
       if (!resp.ok) {
@@ -145,6 +151,7 @@
       form.append("context_note", els.mediaNote.value || "");
       const resp = await fetch("/api/analyze/media", {
         method: "POST",
+        headers: getGeminiHeaders(),
         body: form,
       });
       if (!resp.ok) {
@@ -325,7 +332,11 @@
           const form = new FormData();
           form.append("file", blob, "call-recording.webm");
           form.append("context_note", els.callTranscript.value || "");
-          const resp = await fetch("/api/analyze/media", { method: "POST", body: form });
+          const resp = await fetch("/api/analyze/media", {
+            method: "POST",
+            headers: getGeminiHeaders(),
+            body: form,
+          });
           if (!resp.ok) {
             const err = await resp.json().catch(() => ({}));
             throw new Error(err.detail || "Audio analysis failed.");
@@ -444,15 +455,27 @@
     els.micStatus.classList.add("hidden");
   }
 
+  let serverGeminiConfigured = false;
+
+  function updateEngineBadge() {
+    const hasSessionKey = Boolean(sessionStorage.getItem("anchor_gemini_key"));
+    if (serverGeminiConfigured || hasSessionKey) {
+      els.engineBadge.textContent = "AI: Gemini + Hook Engine";
+    } else {
+      els.engineBadge.textContent = "Instant Hook Engine (Add Gemini Key)";
+    }
+    if (els.geminiKeyBtn) {
+      els.geminiKeyBtn.classList.remove("hidden");
+    }
+  }
+
   async function init() {
     try {
       const healthResp = await fetch("/api/health");
       if (healthResp.ok) {
         const health = await healthResp.json();
-        els.engineBadge.textContent = health.gemini_configured
-          ? "AI: Gemini + Hook Engine"
-          : "AI: Instant Hook Engine";
-        els.engineBadge.classList.remove("hidden");
+        serverGeminiConfigured = Boolean(health.gemini_configured);
+        updateEngineBadge();
       }
     } catch (_) {}
 
@@ -522,6 +545,24 @@
       setTimeout(() => (els.copyFamilyBtn.textContent = "Copy Alert"), 1500);
     } catch (_) {}
   });
+
+  if (els.geminiKeyBtn) {
+    els.geminiKeyBtn.addEventListener("click", () => {
+      const current = sessionStorage.getItem("anchor_gemini_key") || "";
+      const entered = window.prompt(
+        "Optional: Paste your Google Gemini API key to enable live audio transcription and screenshot reading (stored only for this browser tab):",
+        current
+      );
+      if (entered === null) return;
+      const trimmed = entered.trim();
+      if (trimmed) {
+        sessionStorage.setItem("anchor_gemini_key", trimmed);
+      } else {
+        sessionStorage.removeItem("anchor_gemini_key");
+      }
+      updateEngineBadge();
+    });
+  }
 
   init();
 })();
