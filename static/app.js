@@ -1,7 +1,5 @@
 (() => {
   const els = {
-    geminiKeyBtn: document.getElementById("geminiKeyBtn"),
-    engineBadge: document.getElementById("engineBadge"),
     tabCallBtn: document.getElementById("tabCallBtn"),
     tabCheckBtn: document.getElementById("tabCheckBtn"),
     panelCall: document.getElementById("panelCall"),
@@ -455,30 +453,7 @@
     els.micStatus.classList.add("hidden");
   }
 
-  let serverGeminiConfigured = false;
-
-  function updateEngineBadge() {
-    const hasSessionKey = Boolean(sessionStorage.getItem("anchor_gemini_key"));
-    if (serverGeminiConfigured || hasSessionKey) {
-      els.engineBadge.textContent = "AI: Gemini + Hook Engine";
-    } else {
-      els.engineBadge.textContent = "Instant Hook Engine (Add Gemini Key)";
-    }
-    if (els.geminiKeyBtn) {
-      els.geminiKeyBtn.classList.remove("hidden");
-    }
-  }
-
   async function init() {
-    try {
-      const healthResp = await fetch("/api/health");
-      if (healthResp.ok) {
-        const health = await healthResp.json();
-        serverGeminiConfigured = Boolean(health.gemini_configured);
-        updateEngineBadge();
-      }
-    } catch (_) {}
-
     try {
       const scenResp = await fetch("/api/scenarios");
       if (scenResp.ok) {
@@ -545,24 +520,6 @@
       setTimeout(() => (els.copyFamilyBtn.textContent = "Copy Alert"), 1500);
     } catch (_) {}
   });
-
-  if (els.geminiKeyBtn) {
-    els.geminiKeyBtn.addEventListener("click", () => {
-      const current = sessionStorage.getItem("anchor_gemini_key") || "";
-      const entered = window.prompt(
-        "Optional: Paste your Google Gemini API key to enable live audio transcription and screenshot reading (stored only for this browser tab):",
-        current
-      );
-      if (entered === null) return;
-      const trimmed = entered.trim();
-      if (trimmed) {
-        sessionStorage.setItem("anchor_gemini_key", trimmed);
-      } else {
-        sessionStorage.removeItem("anchor_gemini_key");
-      }
-      updateEngineBadge();
-    });
-  }
 
   init();
 })();
