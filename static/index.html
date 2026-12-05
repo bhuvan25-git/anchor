@@ -3,142 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anchor — Digital Arrest &amp; Panic Call Hook Interrupter</title>
+  <title>Anchor — FraudShield Hook Interrupter</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Calm Reassurance Top Bar -->
-  <header class="bg-slate-900/95 border-b border-slate-700 sticky top-0 z-30 backdrop-blur">
+  <!-- Cloudflare-style Clean Top Navigation -->
+  <header class="bg-white border-b border-[#e2e5e9] sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center text-xl shadow">
-          A
+        <!-- Orange Shield / Cloud-inspired emblem -->
+        <div class="w-9 h-9 rounded-lg bg-[#f38020] text-white font-black flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Anchor</h1>
-          <p class="text-xs text-slate-300">Digital Arrest &amp; Panic Call Hook Interrupter</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-[#1d1f20]">Anchor</h1>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#fff4ec] text-[#c75b05] border border-[#fcd5b5]">
+              FraudShield
+            </span>
+          </div>
+          <p class="text-xs text-[#5c626b]">Digital Arrest &amp; Panic Call Hook Interrupter</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="engineBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+      <div class="flex items-center gap-2.5">
+        <span id="engineBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#f5f6f8] text-[#313438] border border-[#e2e5e9]">
+          <span class="w-2 h-2 rounded-full bg-[#0d8a5e]"></span>
           Checking engine...
         </span>
         <a href="tel:1930"
-           class="tap-target inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow transition">
+           class="tap-target inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#d92d20] hover:bg-[#b42318] text-white font-semibold text-sm shadow-sm transition">
           <span>Emergency: Call 1930</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Constant Grounding Banner -->
-  <div class="bg-amber-500/15 border-b border-amber-500/40">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-sm sm:text-base font-semibold text-amber-200">
-        Take a breath. <span class="underline decoration-amber-400">There is NO "Digital Arrest" in India.</span> Real police never ask for money or keep you on video.
+  <!-- Grounding Notice Bar -->
+  <div class="bg-[#fff4ec] border-b border-[#fcd5b5]">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p class="text-sm font-medium text-[#7c3403]">
+        <strong class="font-bold">Take a breath:</strong> There is <span class="underline decoration-[#f38020] font-semibold">NO "Digital Arrest" in India</span>. Real police never ask for money or keep you on video.
       </p>
-      <span class="text-xs font-medium text-amber-300 whitespace-nowrap">Stage 02: Break the Hook</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-[#c75b05] whitespace-nowrap">
+        Stage 02 Protection
+      </span>
     </div>
   </div>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
-    <!-- Mode Switcher (Large Accessible Tabs) -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+    <!-- Cloudflare-style Mode Selector Cards -->
     <section aria-label="Choose how to check" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <button id="tabCallBtn" type="button"
-              class="tap-target p-4 rounded-2xl border-2 border-amber-400 bg-slate-800/90 text-left transition flex items-start gap-3 shadow-lg">
-        <span class="text-2xl" aria-hidden="true">📞</span>
+              class="tap-target p-4 rounded-lg border-2 border-[#f38020] bg-white text-left transition flex items-start gap-3 shadow-sm">
+        <span class="w-9 h-9 rounded-md bg-[#fff4ec] text-[#f38020] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </span>
         <div>
-          <div class="text-base sm:text-lg font-extrabold text-white">I'm on a Suspicious Call</div>
-          <div class="text-sm text-slate-300">Put phone on speaker &amp; tap Listen, or type what they say.</div>
+          <div class="text-base font-bold text-[#1d1f20]">I'm on a Suspicious Call</div>
+          <div class="text-sm text-[#5c626b]">Put phone on speaker &amp; tap Listen, or type what they say.</div>
         </div>
       </button>
 
       <button id="tabCheckBtn" type="button"
-              class="tap-target p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-slate-500 text-left transition flex items-start gap-3">
-        <span class="text-2xl" aria-hidden="true">📩</span>
+              class="tap-target p-4 rounded-lg border border-[#e2e5e9] bg-white hover:border-[#b9c0c9] text-left transition flex items-start gap-3">
+        <span class="w-9 h-9 rounded-md bg-[#f5f6f8] text-[#5c626b] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </span>
         <div>
-          <div class="text-base sm:text-lg font-extrabold text-white">Check Message / Screenshot / Audio</div>
-          <div class="text-sm text-slate-300">Paste SMS/WhatsApp or upload a fake warrant or voice note.</div>
+          <div class="text-base font-bold text-[#1d1f20]">Check Message / Screenshot / Audio</div>
+          <div class="text-sm text-[#5c626b]">Paste SMS/WhatsApp or upload a fake warrant or voice note.</div>
         </div>
       </button>
     </section>
 
     <!-- Panel 1: Live Call Listener -->
-    <section id="panelCall" class="bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section id="panelCall" class="cf-card rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e2e5e9]">
         <div>
-          <h2 class="text-xl font-extrabold text-white">Live Call Hook Listener</h2>
-          <p class="text-sm text-slate-300">
-            Put your phone on <strong>speaker</strong> and tap the button below. Anchor listens for threats, secrecy pressure, and money traps in real time.
+          <h2 class="text-lg font-bold text-[#1d1f20]">Live Call Hook Listener</h2>
+          <p class="text-sm text-[#5c626b]">
+            Put your phone on <strong class="text-[#1d1f20]">speaker</strong> and tap Start Listening. Anchor flags threats, secrecy pressure, and money traps in real time.
           </p>
         </div>
         <button id="micBtn" type="button"
-                class="tap-target px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-base shadow-lg transition whitespace-nowrap">
+                class="tap-target px-5 py-2.5 rounded-lg bg-[#d92d20] hover:bg-[#b42318] text-white font-semibold text-sm shadow-sm transition whitespace-nowrap">
           Start Listening
         </button>
       </div>
 
-      <div id="micStatus" class="hidden text-sm font-semibold px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200">
+      <div id="micStatus" class="hidden text-sm font-medium px-3.5 py-2.5 rounded-md bg-[#fef3f2] border border-[#fecdca] text-[#b42318]">
         Listening... Speak or play caller audio near your microphone.
       </div>
 
       <div>
-        <label for="callTranscript" class="block text-sm font-bold text-slate-200 mb-1.5">
-          Live Call Transcript (auto-fills from mic, or type/paste what the caller is saying):
+        <label for="callTranscript" class="block text-sm font-semibold text-[#313438] mb-1.5">
+          Live Call Transcript (auto-fills from mic, or type/paste what the caller is saying)
         </label>
         <textarea id="callTranscript" rows="4"
                   placeholder="Example: 'I am Inspector Sharma from Mumbai Cyber Crime. Your Aadhaar is linked to money laundering. Stay on video and do not tell your family...'"
-                  class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none p-3.5 text-base text-white placeholder-slate-500"></textarea>
+                  class="w-full rounded-lg bg-[#f9fafb] border border-[#d0d5dd] focus:bg-white focus:border-[#f38020] focus:ring-2 focus:ring-[#f38020]/20 focus:outline-none p-3.5 text-base text-[#1d1f20] placeholder-[#8c939d]"></textarea>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
         <button id="analyzeCallBtn" type="button"
-                class="tap-target px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base transition shadow">
-          Check If This Is a Scam Hook
+                class="tap-target px-5 py-2.5 rounded-lg bg-[#f38020] hover:bg-[#dd6b0d] text-white font-semibold text-sm transition shadow-sm">
+          Analyze Call for Scam Hooks
         </button>
         <button id="clearCallBtn" type="button"
-                class="tap-target px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
+                class="tap-target px-4 py-2.5 rounded-lg bg-white hover:bg-[#f5f6f8] text-[#313438] font-medium text-sm border border-[#d0d5dd] transition">
           Clear
         </button>
       </div>
     </section>
 
     <!-- Panel 2: Message / Screenshot / Audio Checker -->
-    <section id="panelCheck" class="hidden bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-xl">
-      <div>
-        <h2 class="text-xl font-extrabold text-white">Check Message, Screenshot, or Audio Recording</h2>
-        <p class="text-sm text-slate-300">
-          Got a scary WhatsApp notice, arrest warrant image, KYC SMS, or voice note? Check it here before replying.
+    <section id="panelCheck" class="hidden cf-card rounded-lg p-5 sm:p-6 space-y-4">
+      <div class="pb-3 border-b border-[#e2e5e9]">
+        <h2 class="text-lg font-bold text-[#1d1f20]">Check Message, Screenshot, or Audio Recording</h2>
+        <p class="text-sm text-[#5c626b]">
+          Got a scary WhatsApp notice, arrest warrant image, KYC SMS, or voice note? Inspect it here before replying.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="space-y-2">
-          <label for="messageText" class="block text-sm font-bold text-slate-200">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="space-y-2.5">
+          <label for="messageText" class="block text-sm font-semibold text-[#313438]">
             Paste SMS / WhatsApp / Email Text
           </label>
           <textarea id="messageText" rows="5"
                     placeholder="Paste the suspicious message here..."
-                    class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none p-3.5 text-base text-white placeholder-slate-500"></textarea>
+                    class="w-full rounded-lg bg-[#f9fafb] border border-[#d0d5dd] focus:bg-white focus:border-[#f38020] focus:ring-2 focus:ring-[#f38020]/20 focus:outline-none p-3.5 text-base text-[#1d1f20] placeholder-[#8c939d]"></textarea>
           <button id="analyzeTextBtn" type="button"
-                  class="tap-target w-full px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base transition shadow">
+                  class="tap-target w-full px-5 py-2.5 rounded-lg bg-[#f38020] hover:bg-[#dd6b0d] text-white font-semibold text-sm transition shadow-sm">
             Analyze Text
           </button>
         </div>
 
-        <div class="space-y-3 bg-slate-950/70 border border-slate-800 rounded-xl p-4">
-          <label for="mediaFile" class="block text-sm font-bold text-slate-200">
+        <div class="space-y-3 bg-[#f9fafb] border border-[#e2e5e9] rounded-lg p-4">
+          <label for="mediaFile" class="block text-sm font-semibold text-[#313438]">
             Or Upload Screenshot / Fake Warrant / Call Audio
           </label>
           <input id="mediaFile" type="file" accept="image/*,audio/*"
-                 class="block w-full text-sm text-slate-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-slate-800 file:text-white hover:file:bg-slate-700 cursor-pointer" />
+                 class="block w-full text-sm text-[#5c626b] file:mr-3 file:py-2 file:px-4 file:rounded-md file:border file:border-[#d0d5dd] file:text-sm file:font-semibold file:bg-white file:text-[#1d1f20] hover:file:bg-[#f5f6f8] cursor-pointer" />
           <input id="mediaNote" type="text"
-                 placeholder="Optional: briefly describe what they told you (helpful if offline)"
-                 class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
+                 placeholder="Optional: briefly describe what they told you"
+                 class="w-full rounded-lg bg-white border border-[#d0d5dd] focus:border-[#f38020] focus:ring-2 focus:ring-[#f38020]/20 focus:outline-none px-3.5 py-2.5 text-sm text-[#1d1f20] placeholder-[#8c939d]" />
           <button id="analyzeMediaBtn" type="button"
-                  class="tap-target w-full px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-base transition shadow">
+                  class="tap-target w-full px-5 py-2.5 rounded-lg bg-[#0051c3] hover:bg-[#003e96] text-white font-semibold text-sm transition shadow-sm">
             Analyze Screenshot / Audio
           </button>
         </div>
@@ -146,92 +168,92 @@
     </section>
 
     <!-- Interactive Demo Simulation Bar -->
-    <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+    <section class="cf-card rounded-lg p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-400">
-            Try Realistic Scam Simulations (Live Hook Playback)
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#f38020]">
+            Interactive Scam Simulations (Live Hook Playback)
           </h3>
-          <p class="text-xs text-slate-400">
+          <p class="text-xs text-[#5c626b]">
             Watch Anchor detect psychological hooks line-by-line as a scam call unfolds.
           </p>
         </div>
-        <button id="stopSimBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-200 border border-slate-600">
+        <button id="stopSimBtn" type="button" class="hidden px-3 py-1.5 rounded-md bg-[#f5f6f8] hover:bg-[#e2e5e9] text-xs font-semibold text-[#313438] border border-[#d0d5dd]">
           Stop Simulation
         </button>
       </div>
       <div id="scenarioButtons" class="flex flex-wrap gap-2">
-        <span class="text-xs text-slate-400">Loading scenarios...</span>
+        <span class="text-xs text-[#5c626b]">Loading scenarios...</span>
       </div>
     </section>
 
     <!-- Loading Indicator -->
-    <div id="loadingBox" class="hidden rounded-2xl bg-slate-900 border border-slate-700 p-5 text-center">
-      <p class="text-base font-bold text-amber-300">Analyzing for scam hook tactics...</p>
+    <div id="loadingBox" class="hidden cf-card rounded-lg p-5 text-center">
+      <p class="text-sm font-semibold text-[#f38020]">Analyzing for scam hook tactics...</p>
     </div>
 
     <!-- Error Indicator -->
-    <div id="errorBox" class="hidden rounded-2xl bg-rose-950/60 border border-rose-500/50 p-4 text-rose-200 text-sm font-semibold"></div>
+    <div id="errorBox" class="hidden rounded-lg bg-[#fef3f2] border border-[#fecdca] p-4 text-[#b42318] text-sm font-medium"></div>
 
     <!-- Results & Actionable Intervention Panel -->
-    <section id="resultsSection" class="hidden space-y-5 fade-in" aria-live="polite">
+    <section id="resultsSection" class="hidden space-y-4 fade-in" aria-live="polite">
       <!-- Verdict Banner -->
-      <div id="verdictCard" class="rounded-2xl border-2 p-5 sm:p-6 space-y-3 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span id="riskBadge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wide"></span>
-          <span id="scamTypeLabel" class="text-sm font-bold text-slate-200"></span>
+      <div id="verdictCard" class="rounded-lg border p-5 sm:p-6 space-y-3 shadow-sm bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="riskBadge" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wide"></span>
+          <span id="scamTypeLabel" class="text-xs sm:text-sm font-medium text-[#5c626b]"></span>
         </div>
 
-        <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-black text-white"></h2>
-        <p id="resultSummary" class="text-base text-slate-200"></p>
+        <h2 id="resultHeadline" class="text-xl sm:text-2xl font-bold text-[#1d1f20]"></h2>
+        <p id="resultSummary" class="text-sm sm:text-base text-[#313438]"></p>
 
         <!-- Risk Meter -->
         <div class="pt-1">
-          <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
+          <div class="flex justify-between text-xs font-semibold text-[#5c626b] mb-1">
             <span>Hook Risk Score</span>
             <span id="riskScoreText">0 / 100</span>
           </div>
-          <div class="w-full h-3 rounded-full bg-slate-950/80 overflow-hidden border border-slate-700">
+          <div class="w-full h-2.5 rounded-full bg-[#e2e5e9] overflow-hidden">
             <div id="riskMeterBar" class="h-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
       <!-- Extracted Text (if image/audio) -->
-      <div id="extractedTextBox" class="hidden rounded-2xl bg-slate-900 border border-slate-700 p-4 space-y-1">
-        <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wide">Extracted Text / Transcript</h3>
-        <p id="extractedTextContent" class="text-sm text-slate-200 whitespace-pre-wrap"></p>
+      <div id="extractedTextBox" class="hidden cf-card rounded-lg p-4 space-y-1">
+        <h3 class="text-xs font-bold text-[#5c626b] uppercase tracking-wider">Extracted Text / Transcript</h3>
+        <p id="extractedTextContent" class="text-sm text-[#313438] whitespace-pre-wrap"></p>
       </div>
 
       <!-- Break the Hook: Action Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Safe Exit Script -->
-        <div class="rounded-2xl bg-slate-900 border border-emerald-500/40 p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-emerald-300">1. Say This &amp; Hang Up Safely</h3>
-          <p id="safeExitScript" class="text-base font-semibold text-white bg-slate-950 p-3.5 rounded-xl border border-slate-800"></p>
+        <div class="cf-card rounded-lg p-5 space-y-3 border-l-4 border-l-[#0d8a5e]">
+          <h3 class="text-base font-bold text-[#1d1f20]">1. Say This &amp; Hang Up Safely</h3>
+          <p id="safeExitScript" class="text-sm sm:text-base font-medium text-[#1d1f20] bg-[#f9fafb] p-3.5 rounded-md border border-[#e2e5e9]"></p>
           <div class="flex flex-wrap gap-2">
             <button id="speakScriptBtn" type="button"
-                    class="tap-target px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+                    class="tap-target px-4 py-2 rounded-lg bg-[#0d8a5e] hover:bg-[#096d4a] text-white font-semibold text-sm transition">
               Read Aloud for Me
             </button>
             <button id="copyScriptBtn" type="button"
-                    class="tap-target px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition">
+                    class="tap-target px-4 py-2 rounded-lg bg-white hover:bg-[#f5f6f8] text-[#313438] font-medium text-sm border border-[#d0d5dd] transition">
               Copy Script
             </button>
           </div>
         </div>
 
         <!-- One-Tap Family Guardian Alert -->
-        <div class="rounded-2xl bg-slate-900 border border-sky-500/40 p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-sky-300">2. Alert a Family Member Now</h3>
-          <p id="familyAlertPreview" class="text-sm text-slate-200 bg-slate-950 p-3.5 rounded-xl border border-slate-800"></p>
+        <div class="cf-card rounded-lg p-5 space-y-3 border-l-4 border-l-[#0051c3]">
+          <h3 class="text-base font-bold text-[#1d1f20]">2. Alert a Family Member Now</h3>
+          <p id="familyAlertPreview" class="text-sm text-[#313438] bg-[#f9fafb] p-3.5 rounded-md border border-[#e2e5e9]"></p>
           <div class="flex flex-wrap gap-2">
             <a id="whatsappAlertLink" href="#" target="_blank" rel="noopener noreferrer"
-               class="tap-target inline-flex items-center px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
+               class="tap-target inline-flex items-center px-4 py-2 rounded-lg bg-[#0051c3] hover:bg-[#003e96] text-white font-semibold text-sm transition">
               Send via WhatsApp
             </a>
             <button id="copyFamilyBtn" type="button"
-                    class="tap-target px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition">
+                    class="tap-target px-4 py-2 rounded-lg bg-white hover:bg-[#f5f6f8] text-[#313438] font-medium text-sm border border-[#d0d5dd] transition">
               Copy Alert
             </button>
           </div>
@@ -240,31 +262,31 @@
 
       <!-- Reality Checks & Detected Tactics -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-amber-300">Reality Check (The Truth)</h3>
-          <ul id="realityChecksList" class="space-y-2 text-sm sm:text-base text-slate-200 list-disc pl-5"></ul>
+        <div class="cf-card rounded-lg p-5 space-y-3">
+          <h3 class="text-base font-bold text-[#1d1f20]">Reality Check (The Truth)</h3>
+          <ul id="realityChecksList" class="space-y-2 text-sm text-[#313438] list-disc pl-5"></ul>
         </div>
 
-        <div class="rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-rose-300">Psychological Hook Tactics Spotted</h3>
+        <div class="cf-card rounded-lg p-5 space-y-3">
+          <h3 class="text-base font-bold text-[#1d1f20]">Psychological Hook Tactics Spotted</h3>
           <div id="tacticsList" class="space-y-3"></div>
         </div>
       </div>
 
       <!-- Next Steps & Official Reporting -->
-      <div class="rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-3">
-        <h3 class="text-lg font-extrabold text-white">What To Do Next</h3>
-        <ol id="nextStepsList" class="space-y-1.5 text-sm sm:text-base text-slate-200 list-decimal pl-5"></ol>
-        <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-3 text-sm">
-          <a href="tel:1930" class="px-3.5 py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-200 font-bold hover:bg-rose-600/30">
+      <div class="cf-card rounded-lg p-5 space-y-3">
+        <h3 class="text-base font-bold text-[#1d1f20]">What To Do Next</h3>
+        <ol id="nextStepsList" class="space-y-1.5 text-sm text-[#313438] list-decimal pl-5"></ol>
+        <div class="pt-3 border-t border-[#e2e5e9] flex flex-wrap gap-2.5 text-sm">
+          <a href="tel:1930" class="px-3.5 py-2 rounded-md bg-[#fef3f2] border border-[#fecdca] text-[#b42318] font-semibold hover:bg-[#fee4e2]">
             Call 1930 (Cyber Crime Helpline)
           </a>
           <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"
-             class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold hover:bg-slate-700">
+             class="px-3.5 py-2 rounded-md bg-white border border-[#d0d5dd] text-[#0051c3] font-semibold hover:bg-[#f5f6f8]">
             Report at cybercrime.gov.in
           </a>
           <a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer"
-             class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold hover:bg-slate-700">
+             class="px-3.5 py-2 rounded-md bg-white border border-[#d0d5dd] text-[#0051c3] font-semibold hover:bg-[#f5f6f8]">
             Report Scam Call at Chakshu
           </a>
         </div>
@@ -272,8 +294,8 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-800 py-4 text-center text-xs text-slate-400">
-    Anchor — Built for PromptWars x Quad Bengaluru (Fraud Shield: Fighting AI-Powered Scams). Focus: Stage 02 (The Hook).
+  <footer class="bg-white border-t border-[#e2e5e9] py-4 text-center text-xs text-[#5c626b]">
+    Anchor — Fraud Shield: Fighting AI-Powered Scams.
   </footer>
 
   <script src="/static/app.js"></script>

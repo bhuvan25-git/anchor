@@ -41,34 +41,37 @@
   };
 
   let recognition = null;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let micStream = null;
   let isListening = false;
   let simTimer = null;
   let liveDebounce = null;
 
   const RISK_STYLES = {
     critical: {
-      card: "bg-rose-950/50 border-rose-500",
-      badge: "bg-rose-600 text-white",
+      card: "bg-white border-[#fecdca] border-l-4 border-l-[#d92d20]",
+      badge: "bg-[#fef3f2] text-[#b42318] border border-[#fecdca]",
       badgeText: "CRITICAL SCAM HOOK",
-      bar: "bg-rose-500",
+      bar: "bg-[#d92d20]",
     },
     high: {
-      card: "bg-orange-950/50 border-orange-500",
-      badge: "bg-orange-500 text-slate-950",
+      card: "bg-white border-[#fcd5b5] border-l-4 border-l-[#f38020]",
+      badge: "bg-[#fff4ec] text-[#c75b05] border border-[#fcd5b5]",
       badgeText: "HIGH SCAM RISK",
-      bar: "bg-orange-500",
+      bar: "bg-[#f38020]",
     },
     caution: {
-      card: "bg-amber-950/40 border-amber-400",
-      badge: "bg-amber-400 text-slate-950",
+      card: "bg-white border-[#fedf89] border-l-4 border-l-[#f79009]",
+      badge: "bg-[#fffaeb] text-[#b54708] border border-[#fedf89]",
       badgeText: "PAUSE & VERIFY",
-      bar: "bg-amber-400",
+      bar: "bg-[#f79009]",
     },
     safe: {
-      card: "bg-emerald-950/40 border-emerald-500",
-      badge: "bg-emerald-500 text-slate-950",
+      card: "bg-white border-[#a6f4c5] border-l-4 border-l-[#0d8a5e]",
+      badge: "bg-[#ecfdf3] text-[#067647] border border-[#a6f4c5]",
       badgeText: "LOOKS SAFE",
-      bar: "bg-emerald-500",
+      bar: "bg-[#0d8a5e]",
     },
   };
 
@@ -78,12 +81,12 @@
     els.panelCheck.classList.toggle("hidden", isCall);
 
     els.tabCallBtn.className = isCall
-      ? "tap-target p-4 rounded-2xl border-2 border-amber-400 bg-slate-800/90 text-left transition flex items-start gap-3 shadow-lg"
-      : "tap-target p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-slate-500 text-left transition flex items-start gap-3";
+      ? "tap-target p-4 rounded-lg border-2 border-[#f38020] bg-white text-left transition flex items-start gap-3 shadow-sm"
+      : "tap-target p-4 rounded-lg border border-[#e2e5e9] bg-white hover:border-[#b9c0c9] text-left transition flex items-start gap-3";
 
     els.tabCheckBtn.className = !isCall
-      ? "tap-target p-4 rounded-2xl border-2 border-amber-400 bg-slate-800/90 text-left transition flex items-start gap-3 shadow-lg"
-      : "tap-target p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-slate-500 text-left transition flex items-start gap-3";
+      ? "tap-target p-4 rounded-lg border-2 border-[#f38020] bg-white text-left transition flex items-start gap-3 shadow-sm"
+      : "tap-target p-4 rounded-lg border border-[#e2e5e9] bg-white hover:border-[#b9c0c9] text-left transition flex items-start gap-3";
   }
 
   function showError(msg) {
@@ -160,8 +163,8 @@
   function renderResult(data) {
     const style = RISK_STYLES[data.risk_level] || RISK_STYLES.caution;
 
-    els.verdictCard.className = `rounded-2xl border-2 p-5 sm:p-6 space-y-3 shadow-2xl ${style.card}`;
-    els.riskBadge.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wide ${style.badge}`;
+    els.verdictCard.className = `rounded-lg border p-5 sm:p-6 space-y-3 shadow-sm ${style.card}`;
+    els.riskBadge.className = `px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wide ${style.badge}`;
     els.riskBadge.textContent = style.badgeText;
     els.scamTypeLabel.textContent = `${data.scam_type} • Engine: ${data.analysis_mode === "gemini" ? "Gemini AI" : "Instant Hook Engine"}`;
 
@@ -192,33 +195,33 @@
     els.tacticsList.innerHTML = "";
     if (!data.tactics || data.tactics.length === 0) {
       const p = document.createElement("p");
-      p.className = "text-sm text-slate-400";
+      p.className = "text-sm text-[#5c626b]";
       p.textContent = "No psychological hook tactics were detected.";
       els.tacticsList.appendChild(p);
     } else {
       data.tactics.forEach((t) => {
         const card = document.createElement("div");
-        card.className = "rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 space-y-1.5";
+        card.className = "rounded-md bg-[#f9fafb] border border-[#e2e5e9] p-3.5 space-y-1.5";
 
         const titleRow = document.createElement("div");
         titleRow.className = "flex items-center justify-between gap-2";
 
         const title = document.createElement("span");
-        title.className = "font-bold text-sm text-white";
+        title.className = "font-bold text-sm text-[#1d1f20]";
         title.textContent = t.name;
 
         const sev = document.createElement("span");
         sev.className =
           t.severity === "high"
-            ? "px-2 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 uppercase"
-            : "px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 uppercase";
+            ? "px-2 py-0.5 rounded text-xs font-bold bg-[#fef3f2] text-[#b42318] border border-[#fecdca] uppercase"
+            : "px-2 py-0.5 rounded text-xs font-bold bg-[#fff4ec] text-[#c75b05] border border-[#fcd5b5] uppercase";
         sev.textContent = t.severity;
 
         titleRow.appendChild(title);
         titleRow.appendChild(sev);
 
         const exp = document.createElement("p");
-        exp.className = "text-xs sm:text-sm text-slate-300";
+        exp.className = "text-xs sm:text-sm text-[#313438]";
         exp.textContent = t.explanation;
 
         card.appendChild(titleRow);
@@ -229,7 +232,7 @@
           evWrap.className = "flex flex-wrap gap-1.5 pt-1";
           t.evidence.forEach((quote) => {
             const chip = document.createElement("span");
-            chip.className = "px-2 py-0.5 rounded bg-rose-950 text-rose-200 border border-rose-500/30 text-xs font-mono";
+            chip.className = "px-2 py-0.5 rounded bg-[#fef3f2] text-[#b42318] border border-[#fecdca] text-xs font-mono";
             chip.textContent = `"${quote}"`;
             evWrap.appendChild(chip);
           });
@@ -287,15 +290,79 @@
     nextChunk();
   }
 
-  function startListening() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      showError("Live microphone transcription is not supported in this browser. Please use Chrome/Edge or paste what the caller says.");
+  async function startMediaRecorderFallback() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      showError("Microphone recording is not supported in this browser. Please type or paste what the caller says.");
+      stopListening();
       return;
     }
 
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(micStream);
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          audioChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        if (micStream) {
+          micStream.getTracks().forEach((t) => t.stop());
+          micStream = null;
+        }
+        if (audioChunks.length === 0) return;
+
+        const mimeType = mediaRecorder.mimeType || "audio/webm";
+        const blob = new Blob(audioChunks, { type: mimeType });
+        audioChunks = [];
+
+        setLoading(true);
+        hideError();
+        try {
+          const form = new FormData();
+          form.append("file", blob, "call-recording.webm");
+          form.append("context_note", els.callTranscript.value || "");
+          const resp = await fetch("/api/analyze/media", { method: "POST", body: form });
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({}));
+            throw new Error(err.detail || "Audio analysis failed.");
+          }
+          const data = await resp.json();
+          if (data.extracted_text && !els.callTranscript.value.trim()) {
+            els.callTranscript.value = data.extracted_text;
+          }
+          renderResult(data);
+        } catch (err) {
+          showError(err.message || "Could not analyze recorded audio.");
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      mediaRecorder.start();
+      isListening = true;
+      els.micBtn.textContent = "Stop & Analyze";
+      els.micBtn.classList.add("pulse-ring");
+      els.micStatus.textContent = "Recording call audio locally... Tap 'Stop & Analyze' when ready.";
+      els.micStatus.classList.remove("hidden");
+    } catch (err) {
+      showError("Microphone permission denied or unavailable. You can still type or paste what the caller says.");
+      stopListening();
+    }
+  }
+
+  function startListening() {
     stopSimulation();
     hideError();
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      startMediaRecorderFallback();
+      return;
+    }
 
     recognition = new SpeechRec();
     recognition.lang = "en-IN";
@@ -325,12 +392,19 @@
     };
 
     recognition.onerror = (e) => {
+      if (e.error === "network" || e.error === "service-not-allowed") {
+        // Browser speech-to-text service unreachable (common in Brave/restricted networks); fall back to local mic recording.
+        recognition = null;
+        isListening = false;
+        startMediaRecorderFallback();
+        return;
+      }
       showError(`Microphone error: ${e.error}. You can still type or paste what the caller says.`);
       stopListening();
     };
 
     recognition.onend = () => {
-      if (isListening) {
+      if (isListening && recognition) {
         try {
           recognition.start();
         } catch (_) {
@@ -344,19 +418,26 @@
       isListening = true;
       els.micBtn.textContent = "Stop Listening";
       els.micBtn.classList.add("pulse-ring");
+      els.micStatus.textContent = "Listening... Speak or play caller audio near your microphone.";
       els.micStatus.classList.remove("hidden");
     } catch (err) {
-      showError("Could not start microphone. Please allow microphone permission or type the call text.");
+      startMediaRecorderFallback();
     }
   }
 
   function stopListening() {
     isListening = false;
     if (recognition) {
-      try {
-        recognition.stop();
-      } catch (_) {}
+      const rec = recognition;
       recognition = null;
+      try {
+        rec.stop();
+      } catch (_) {}
+    }
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      try {
+        mediaRecorder.stop();
+      } catch (_) {}
     }
     els.micBtn.textContent = "Start Listening";
     els.micBtn.classList.remove("pulse-ring");
@@ -384,8 +465,8 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = sc.is_scam
-            ? "px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs sm:text-sm font-bold text-slate-100 border border-slate-700 transition"
-            : "px-3.5 py-2 rounded-xl bg-emerald-950/60 hover:bg-emerald-500 hover:text-slate-950 text-xs sm:text-sm font-bold text-emerald-200 border border-emerald-700/50 transition";
+            ? "px-3.5 py-2 rounded-md bg-white hover:bg-[#fff4ec] hover:border-[#f38020] hover:text-[#c75b05] text-xs sm:text-sm font-semibold text-[#313438] border border-[#d0d5dd] transition"
+            : "px-3.5 py-2 rounded-md bg-[#ecfdf3] hover:bg-[#d1fadf] text-xs sm:text-sm font-semibold text-[#067647] border border-[#a6f4c5] transition";
           btn.textContent = sc.title;
           btn.addEventListener("click", () => runSimulation(sc));
           els.scenarioButtons.appendChild(btn);
