@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -80,17 +80,21 @@ def get_scenarios() -> dict[str, list[dict]]:
 
 
 @app.post("/api/analyze/text", response_model=AnalysisResponse)
-def analyze_text_endpoint(payload: TextAnalyzeRequest) -> AnalysisResponse:
+def analyze_text_endpoint(
+    payload: TextAnalyzeRequest,
+    x_gemini_api_key: str | None = Header(default=None),
+) -> AnalysisResponse:
     text = payload.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Please enter or speak some text to analyze.")
-    return analyze_text(text)
+    return analyze_text(text, api_key_override=x_gemini_api_key)
 
 
 @app.post("/api/analyze/media", response_model=AnalysisResponse)
 async def analyze_media_endpoint(
     file: UploadFile = File(...),
     context_note: str = Form(default=""),
+    x_gemini_api_key: str | None = Header(default=None),
 ) -> AnalysisResponse:
     content = await file.read()
     if not content:
@@ -105,7 +109,12 @@ async def analyze_media_endpoint(
             status_code=400,
             detail="Unsupported file type. Please upload an image screenshot or audio recording.",
         )
-    return analyze_media(content, mime_type=mime_type, context_note=context_note)
+    return analyze_media(
+        content,
+        mime_type=mime_type,
+        context_note=context_note,
+        api_key_override=x_gemini_api_key,
+    )
 
 
 if __name__ == "__main__":

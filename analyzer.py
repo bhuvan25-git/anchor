@@ -402,11 +402,11 @@ def analyze_media(
     return AnalysisResponse(
         risk_score=35,
         risk_level="caution",
-        scam_type="Media Uploaded — Quick Manual Verification Needed",
-        headline="Gemini Multimodal Key Not Configured — Paste Key Text Below or Check Manually",
+        scam_type="Audio / Image Received — Quick Check",
+        headline="Audio / Image Saved — Type a Few Words They Said for Instant Detection",
         summary=(
-            "Screenshot/audio AI extraction requires a GEMINI_API_KEY on the server. "
-            "You can paste any text from the screenshot or describe what the caller said in the text box for instant detection."
+            "Live voice-to-text and image reading require an active Gemini AI connection. "
+            "Type or paste any phrase the caller used (for example: 'CBI', 'Digital Arrest', 'OTP', or 'do not tell family') in the box above for an instant check."
         ),
         tactics=[],
         reality_checks=[
@@ -414,10 +414,10 @@ def analyze_media(
             "If someone is pressuring you to stay on a call or pay immediately, hang up and call 1930.",
         ],
         safe_exit_script="\"I am disconnecting now and verifying this with my family and 1930.\"",
-        family_alert_message="I received a suspicious notice/audio and need help verifying if it is real before replying.",
+        family_alert_message="I received a suspicious call/notice and need help verifying if it is real before replying.",
         next_steps=[
-            "Type or paste the main threat or claim from the screenshot/audio into the text checker.",
-            "Never scan a QR code or click a link inside a suspicious notice.",
+            "Type or paste the main threat or claim from the call or screenshot into the text box.",
+            "Never scan a QR code, share an OTP, or install AnyDesk/TeamViewer.",
             "Call 1930 or a trusted family member to verify.",
         ],
         analysis_mode="heuristic",
