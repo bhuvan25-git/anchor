@@ -11,8 +11,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from functions.analyzer import AnalysisResponse, analyze_media, analyze_text
-from functions.scenarios import SCENARIOS
+from analyzer import AnalysisResponse, analyze_media, analyze_text
+from scenarios import SCENARIOS
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"

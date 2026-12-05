@@ -10,7 +10,7 @@ import urllib.request
 import uvicorn
 
 from app import app
-from functions.scenarios import SCENARIOS
+from scenarios import SCENARIOS
 
 
 def _get_free_port() -> int:
