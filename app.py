@@ -57,6 +57,7 @@ class TextAnalyzeRequest(BaseModel):
 
 
 @app.get("/")
+@app.get("/api/index")
 def serve_home() -> FileResponse:
     index_file = STATIC_DIR / "index.html"
     if not index_file.exists():
