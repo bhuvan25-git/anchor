@@ -10,7 +10,7 @@ import urllib.request
 import uvicorn
 
 from app import app
-from scenarios import SCENARIOS
+from functions.scenarios import SCENARIOS
 
 
 def _get_free_port() -> int:
@@ -66,7 +66,7 @@ def test_live_server_end_to_end():
             assert resp.status == 200
             html = resp.read().decode("utf-8")
             assert "Anchor" in html
-            assert "/static/app.js" in html
+            assert "/app.js" in html
 
         # 2. Scenarios
         with urllib.request.urlopen(f"{srv.base_url}/api/scenarios") as resp:

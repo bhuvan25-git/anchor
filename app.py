@@ -11,8 +11,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from analyzer import AnalysisResponse, analyze_media, analyze_text
-from scenarios import SCENARIOS
+from functions.analyzer import AnalysisResponse, analyze_media, analyze_text
+from functions.scenarios import SCENARIOS
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -62,6 +62,16 @@ def serve_home() -> FileResponse:
     if not index_file.exists():
         raise HTTPException(status_code=404, detail="Frontend not found")
     return FileResponse(index_file)
+
+
+@app.get("/styles.css")
+def serve_css() -> FileResponse:
+    return FileResponse(STATIC_DIR / "styles.css", media_type="text/css")
+
+
+@app.get("/app.js")
+def serve_js() -> FileResponse:
+    return FileResponse(STATIC_DIR / "app.js", media_type="application/javascript")
 
 
 @app.get("/api/health")
